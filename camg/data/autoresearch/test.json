@@ -1,0 +1,514 @@
+[
+  {
+    "data_idx": 1,
+    "task_id": "sentiment-analysis-dataset@2"
+  },
+  {
+    "data_idx": 2,
+    "task_id": "world-happiness-index-and-inflation-dataset@1"
+  },
+  {
+    "data_idx": 3,
+    "task_id": "trends-product-coffee-shop-sales-revenue-dataset@2"
+  },
+  {
+    "data_idx": 4,
+    "task_id": "top-rated-tmdb-movies-10k@2"
+  },
+  {
+    "data_idx": 5,
+    "task_id": "human-vs-ai-text-classification-dataset@1"
+  },
+  {
+    "data_idx": 6,
+    "task_id": "gempa-bumi-maluku-utara-1975-2025-dataset-usgs@2"
+  },
+  {
+    "data_idx": 7,
+    "task_id": "bd-ethnic-languages@1"
+  },
+  {
+    "data_idx": 8,
+    "task_id": "titanic-passengers-and-crew-complete-list@1"
+  },
+  {
+    "data_idx": 10,
+    "task_id": "player-injuries-and-team-performance-dataset@1"
+  },
+  {
+    "data_idx": 12,
+    "task_id": "india-stock-market@2"
+  },
+  {
+    "data_idx": 13,
+    "task_id": "parking-transactions@2"
+  },
+  {
+    "data_idx": 14,
+    "task_id": "retail-orders@1"
+  },
+  {
+    "data_idx": 15,
+    "task_id": "monthly-food-price-estimates@1"
+  },
+  {
+    "data_idx": 16,
+    "task_id": "book-recommendation-dataset@1"
+  },
+  {
+    "data_idx": 17,
+    "task_id": "popular-video-games-1980-2023@1"
+  },
+  {
+    "data_idx": 19,
+    "task_id": "mcdonalds-reviews@2"
+  },
+  {
+    "data_idx": 21,
+    "task_id": "top-rated-coffee@1"
+  },
+  {
+    "data_idx": 23,
+    "task_id": "bist-automotive-stocks@2"
+  },
+  {
+    "data_idx": 25,
+    "task_id": "bist-bank-stocks@2"
+  },
+  {
+    "data_idx": 26,
+    "task_id": "all-natural-disasters-19002021-eosdis@1"
+  },
+  {
+    "data_idx": 27,
+    "task_id": "iea-monthly-electricity-statistics@1"
+  },
+  {
+    "data_idx": 32,
+    "task_id": "ashrae-global-thermal-comfort-database-ii@1"
+  },
+  {
+    "data_idx": 34,
+    "task_id": "flight-take-off-data-jfk-airport@1"
+  },
+  {
+    "data_idx": 35,
+    "task_id": "marvel-comic-books@2"
+  },
+  {
+    "data_idx": 36,
+    "task_id": "monkeypox-dataset-daily-updated@1"
+  },
+  {
+    "data_idx": 37,
+    "task_id": "ebay-laptops-and-netbooks-sales@1"
+  },
+  {
+    "data_idx": 38,
+    "task_id": "arabic-company-reviews@1"
+  },
+  {
+    "data_idx": 39,
+    "task_id": "energy-consumption-dataset-linear-regression@2"
+  },
+  {
+    "data_idx": 40,
+    "task_id": "yugioh-full-card-database-index-august-1st-2025@2"
+  },
+  {
+    "data_idx": 42,
+    "task_id": "child-weight-at-birth-and-gestation-details@2"
+  },
+  {
+    "data_idx": 43,
+    "task_id": "wages-and-education-of-young-males-dataset@1"
+  },
+  {
+    "data_idx": 45,
+    "task_id": "gold-price-1979-present@1"
+  },
+  {
+    "data_idx": 48,
+    "task_id": "top-10000-spotify-songs-1960-now@2"
+  },
+  {
+    "data_idx": 49,
+    "task_id": "arms-imports-per-country@1"
+  },
+  {
+    "data_idx": 52,
+    "task_id": "five-years-weather-data-of-kolkata@2"
+  },
+  {
+    "data_idx": 53,
+    "task_id": "football-data-european-top-5-leagues@1"
+  },
+  {
+    "data_idx": 54,
+    "task_id": "churn-bank-customer@1"
+  },
+  {
+    "data_idx": 55,
+    "task_id": "solana-cryptocurrency-historical-dataset@2"
+  },
+  {
+    "data_idx": 56,
+    "task_id": "co2-emissions-1960-2018@1"
+  },
+  {
+    "data_idx": 57,
+    "task_id": "chennai-housing-sales-price@1"
+  },
+  {
+    "data_idx": 58,
+    "task_id": "weather-analysis@1"
+  },
+  {
+    "data_idx": 59,
+    "task_id": "nhl-draft-hockey-player-data-1963-2022@1"
+  },
+  {
+    "data_idx": 60,
+    "task_id": "ultimate-ufc-dataset@1"
+  },
+  {
+    "data_idx": 61,
+    "task_id": "usa-budget-authority-by-agency-19762022@1"
+  },
+  {
+    "data_idx": 63,
+    "task_id": "youtube-channel-performance-cleaned-data@2"
+  },
+  {
+    "data_idx": 64,
+    "task_id": "datahackers-subset-2025@1"
+  },
+  {
+    "data_idx": 65,
+    "task_id": "cheb-transport@1"
+  },
+  {
+    "data_idx": 67,
+    "task_id": "rice-dataset-commeo-and-osmancik@1"
+  },
+  {
+    "data_idx": 70,
+    "task_id": "ufc-datasets-1994-2025@2"
+  },
+  {
+    "data_idx": 72,
+    "task_id": "michelin-guide-restaurants-2021@2"
+  },
+  {
+    "data_idx": 73,
+    "task_id": "stock-prices-vn30-indexvietnam@2"
+  },
+  {
+    "data_idx": 74,
+    "task_id": "el-ateneo-marketplace-books@1"
+  },
+  {
+    "data_idx": 75,
+    "task_id": "google-job-skills@1"
+  },
+  {
+    "data_idx": 76,
+    "task_id": "airline-market-fare-prediction-data@1"
+  },
+  {
+    "data_idx": 77,
+    "task_id": "uci-semcom@1"
+  },
+  {
+    "data_idx": 78,
+    "task_id": "fifa-football-world-cup@1"
+  },
+  {
+    "data_idx": 80,
+    "task_id": "olympic-games-medals-19862018@1"
+  },
+  {
+    "data_idx": 81,
+    "task_id": "ahmedabad-flat-price-dataset-uncleaned@1"
+  },
+  {
+    "data_idx": 82,
+    "task_id": "predict-online-gaming-behavior-dataset@2"
+  },
+  {
+    "data_idx": 83,
+    "task_id": "predicting-hiring-decisions-in-recruitment-data@1"
+  },
+  {
+    "data_idx": 84,
+    "task_id": "predicting-manufacturing-defects-dataset@2"
+  },
+  {
+    "data_idx": 85,
+    "task_id": "kaggle-dataset@1"
+  },
+  {
+    "data_idx": 86,
+    "task_id": "netflix-movie-rating-dataset@2"
+  },
+  {
+    "data_idx": 87,
+    "task_id": "mr-beast-youtube-video-statistics@2"
+  },
+  {
+    "data_idx": 88,
+    "task_id": "rollercoaster-database@1"
+  },
+  {
+    "data_idx": 89,
+    "task_id": "formula-1-world-championship-1950-2020@1"
+  },
+  {
+    "data_idx": 90,
+    "task_id": "forbes-billionaires-of-2021@1"
+  },
+  {
+    "data_idx": 91,
+    "task_id": "housing-price-data@1"
+  },
+  {
+    "data_idx": 92,
+    "task_id": "classification-of-malwares@1"
+  },
+  {
+    "data_idx": 95,
+    "task_id": "eeg-psychiatric-disorders-dataset@2"
+  },
+  {
+    "data_idx": 96,
+    "task_id": "phishing-dataset-for-machine-learning@1"
+  },
+  {
+    "data_idx": 98,
+    "task_id": "covid-vaccination-vs-death@1"
+  },
+  {
+    "data_idx": 99,
+    "task_id": "us-accidents@1"
+  },
+  {
+    "data_idx": 100,
+    "task_id": "students-mental-health-assessments@1"
+  },
+  {
+    "data_idx": 101,
+    "task_id": "social-media-engagement-dataset@2"
+  },
+  {
+    "data_idx": 102,
+    "task_id": "simulated-sales-data-with-timeseries-features@2"
+  },
+  {
+    "data_idx": 103,
+    "task_id": "rt-iot2022real-time-internet-of-things@1"
+  },
+  {
+    "data_idx": 105,
+    "task_id": "uk-house-price-prediction-dataset-2015-to-2024@1"
+  },
+  {
+    "data_idx": 107,
+    "task_id": "nba-active-players-data-images@1"
+  },
+  {
+    "data_idx": 108,
+    "task_id": "healthcare-providers-data@2"
+  },
+  {
+    "data_idx": 109,
+    "task_id": "degeneracy-tables-for-sphere-quotients@1"
+  },
+  {
+    "data_idx": 110,
+    "task_id": "drw-remix-ii-remix-again-data@1"
+  },
+  {
+    "data_idx": 111,
+    "task_id": "airbnb-prices-in-european-cities@1"
+  },
+  {
+    "data_idx": 113,
+    "task_id": "jobs-dataset-from-glassdoor@2"
+  },
+  {
+    "data_idx": 114,
+    "task_id": "phq-9-depression-assessment@1"
+  },
+  {
+    "data_idx": 116,
+    "task_id": "predict-movie-success-rate@2"
+  },
+  {
+    "data_idx": 118,
+    "task_id": "pipeline-accidents@2"
+  },
+  {
+    "data_idx": 119,
+    "task_id": "germany-used-cars-dataset-2023@1"
+  },
+  {
+    "data_idx": 121,
+    "task_id": "prediksi-kelulusan@1"
+  },
+  {
+    "data_idx": 122,
+    "task_id": "bank-marketing@1_duplicate_1"
+  },
+  {
+    "data_idx": 123,
+    "task_id": "hotel-booking-dataset@1"
+  },
+  {
+    "data_idx": 125,
+    "task_id": "titanic-survival-analysis-dataset@2"
+  },
+  {
+    "data_idx": 126,
+    "task_id": "online-shoppers-purchasing-intention-dataset@1"
+  },
+  {
+    "data_idx": 127,
+    "task_id": "hair-health@1"
+  },
+  {
+    "data_idx": 128,
+    "task_id": "student-performance-prediction@1_duplicate_1"
+  },
+  {
+    "data_idx": 129,
+    "task_id": "car-consume@1"
+  },
+  {
+    "data_idx": 130,
+    "task_id": "heart-attack-risk-and-prediction-dataset-in-india@1"
+  },
+  {
+    "data_idx": 132,
+    "task_id": "movielens-100k-dataset@1"
+  },
+  {
+    "data_idx": 133,
+    "task_id": "heartcsv@1"
+  },
+  {
+    "data_idx": 135,
+    "task_id": "email-spam-classification-dataset-csv@1"
+  },
+  {
+    "data_idx": 136,
+    "task_id": "hr-analytics-case-study@2"
+  },
+  {
+    "data_idx": 137,
+    "task_id": "dry-bean-dataset@1"
+  },
+  {
+    "data_idx": 138,
+    "task_id": "top-100-songs-and-lyrics-from-1959-to-2019@1"
+  },
+  {
+    "data_idx": 139,
+    "task_id": "health-insurance-dataset@1"
+  },
+  {
+    "data_idx": 140,
+    "task_id": "crop-based-on-npk@1"
+  },
+  {
+    "data_idx": 141,
+    "task_id": "yahoo-finance-dataset-2018-2023@1"
+  },
+  {
+    "data_idx": 142,
+    "task_id": "agricultural-production-in-algeria-1961-to-2023@1"
+  },
+  {
+    "data_idx": 145,
+    "task_id": "submissionfiles@1"
+  },
+  {
+    "data_idx": 146,
+    "task_id": "electric-vehicle-population@2"
+  },
+  {
+    "data_idx": 148,
+    "task_id": "cooling-chamber-energy-consumption@2"
+  },
+  {
+    "data_idx": 149,
+    "task_id": "absenteeism-dataset@1"
+  },
+  {
+    "data_idx": 150,
+    "task_id": "online-shopping-dataset@1"
+  },
+  {
+    "data_idx": 152,
+    "task_id": "customer-feedback-and-satisfaction@2"
+  },
+  {
+    "data_idx": 153,
+    "task_id": "fuel-consumption-data@1"
+  },
+  {
+    "data_idx": 154,
+    "task_id": "football-players-data@1"
+  },
+  {
+    "data_idx": 155,
+    "task_id": "weather-dataset@2"
+  },
+  {
+    "data_idx": 156,
+    "task_id": "120-years-of-olympic-history@1"
+  },
+  {
+    "data_idx": 157,
+    "task_id": "car-accident-dataset@1"
+  },
+  {
+    "data_idx": 158,
+    "task_id": "call-center-dataset-analysis@1"
+  },
+  {
+    "data_idx": 160,
+    "task_id": "netflix-vs-disney@2"
+  },
+  {
+    "data_idx": 161,
+    "task_id": "recruitement-dataset@1"
+  },
+  {
+    "data_idx": 162,
+    "task_id": "diabetes-classification-dataset@1"
+  },
+  {
+    "data_idx": 163,
+    "task_id": "student-bag-price-prediction-dataset@1"
+  },
+  {
+    "data_idx": 164,
+    "task_id": "student-lifestyle-dataset@1"
+  },
+  {
+    "data_idx": 165,
+    "task_id": "student-final-grade-prediction-multi-lin-reg@1"
+  },
+  {
+    "data_idx": 166,
+    "task_id": "mobiles-and-laptop-sales-data@1"
+  },
+  {
+    "data_idx": 167,
+    "task_id": "sustainable-fashion-eco-friendly-trends@1"
+  },
+  {
+    "data_idx": 168,
+    "task_id": "mental-health-and-screen-time-correlation-dataset@1"
+  }
+]

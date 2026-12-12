@@ -45,6 +45,8 @@ python scripts/prepare_images.py \
   --output /srv/camg/data/coding/materialized-images.json
 ```
 
+For the Coding test panel, repeat the command with `--split test` and a distinct `--output` such as `/srv/camg/data/coding/materialized-heldout-images.json`. This selects the 10 digest-pinned images in `camg/data/coding/heldout_images.json`. Keep the training manifests intact. Use the same cache root, and obtain the corresponding held-out mirrors.
+
 Install the original [crane](https://github.com/google/go-containerregistry/tree/main/cmd/crane) image utility first. The helper uses Docker Hub by default, verifies content digests, and calls the included OCI filesystem materializer. This is a large, separate download step; it is never performed implicitly when a training episode starts. Existing verified cached images can be reused.
 
 The small `third_party/swebench_shim/` package extends the installed SWE-bench package path. It uses the installed SWE-bench grader.
@@ -96,6 +98,8 @@ python -m camg.configure --deployment deployment.local.json --output prepared
 Run this from a clean Git checkout after committing any source changes. It records the actual public source commit, hashes the installed files and writes five service configurations, `routes.json`, and a schedule with the matching configuration hash. It preserves task IDs, task order and sampling settings.
 
 If an executable, runtime lock or prepared manifest is missing, complete the corresponding setup step before generating the configuration. Configuration output belongs outside version control; `prepared/` and `deployment.local.json` are ignored.
+
+For [evaluation](evaluation.md), use a fresh `state_root`, add `--split test` and set `--output prepared/test`. Use the files under `prepared/test/` in the commands below. The default remains `--split train`.
 
 ## 4. Start the services in separate foreground terminals
 

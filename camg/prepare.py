@@ -105,8 +105,8 @@ def prepare_coding(args) -> None:
         if sha256(temporary) != spec["sha256"]:
             raise ValueError(f"Converted shard differs from the selected dataset: {file.name}")
         temporary.replace(destination)
-    shutil.copyfile(DATA / "coding/train_ids.json", args.output / "train_ids.json")
-    shutil.copyfile(DATA / "coding/images.json", args.output / "images.json")
+    for name in ("train_ids.json", "images.json", "heldout_ids.json", "heldout_manifest.json", "heldout_images.json"):
+        shutil.copyfile(DATA / "coding" / name, args.output / name)
     write_json(args.output / "manifest.json", manifest)
     from camg.services.coding.dataset import SwesmithDataset
     dataset = SwesmithDataset(args.output / "manifest.json")
@@ -114,7 +114,16 @@ def prepare_coding(args) -> None:
     for row in expected:
         if dataset[row["data_idx"]].instance_id != row["instance_id"]:
             raise ValueError(f"Coding task order changed at index {row['data_idx']}")
+    # The service indexes the full selection in shard order, not just the 128 test rows.
+    heldout = SwesmithDataset(args.output / "heldout_manifest.json")
+    ids = json.loads((DATA / "coding/heldout_ids.json").read_text())
+    if len(heldout) != len(ids) or any(heldout[i].instance_id != key for i, key in enumerate(ids)):
+        raise ValueError("Coding held-out task order changed")
+    for entry in json.loads((DATA / "coding/test.json").read_text()):
+        if ids[entry["data_idx"]] != entry["task_id"]:
+            raise ValueError("Coding test panel does not match the held-out manifest")
     write_json(args.output / "prepared.json", {"environment": "Coding", "tasks": len(expected),
+        "heldout_tasks": len(heldout), "heldout_manifest_sha256": sha256(args.output / "heldout_manifest.json"),
         "manifest_sha256": sha256(args.output / "manifest.json"), "task_order_verified": True})
 
 
@@ -214,7 +223,18 @@ def prepare_mimo(args) -> None:
     args.output.mkdir(parents=True, exist_ok=True)
     target = args.output / "tasks.parquet"
     pq.write_table(pa.Table.from_pylist(rows), target)
-    write_json(args.output / "prepared.json", {"environment": args.environment, "tasks": len(rows),
+    report = {}
+    if args.environment == "visual":
+        # This is a separate service input, not the common-schema Hub task table.
+        spec = json.loads((source_dir / "test_source.json").read_text())
+        raw = checked_bytes(source_dir / "test_tasks.jsonl", spec["sha256"])
+        test = [json.loads(line) for line in raw.splitlines()]
+        identities = [{"data_idx": i, "task_id": r["extra_info"]["instance_id"]} for i, r in enumerate(test)]
+        if len(test) != spec["rows"] or identities != json.loads((source_dir / "test.json").read_text()):
+            raise ValueError("Visual test panel does not match the test records")
+        pq.write_table(pa.Table.from_pylist(test), args.output / "test.parquet")
+        report.update(test_tasks=len(test), test_parquet_sha256=sha256(args.output / "test.parquet"))
+    write_json(args.output / "prepared.json", {**report, "environment": args.environment, "tasks": len(rows),
         "source_sha256": source["sha256"], "parquet_sha256": sha256(target),
         "asset_download_revision": source["asset_download_revision"],
         "containers_and_verifiers_executed": False})

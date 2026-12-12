@@ -9,6 +9,8 @@ python -m camg.download --output /srv/camg/CAMG-II
 
 For one environment, add `--environment coding`, `autoresearch`, `general`, `visual`, or `shop`. The downloader checks the release's file sizes and checksums. The preparation commands below download only the files they need, so a full download is optional.
 
+For the [five fixed evaluation panels](evaluation.md), use `python -m camg.download --test-only --output downloads/test`. This retrieves the test tables, ID lists and release manifest without the full asset bundle. `data_idx` refers to the service input for that environment and split.
+
 The full bundle is approximately 13.3 GB. Shop's 7.2 GB catalog is a separate download from its original publisher. Review the [source-specific terms](../camg/data/LICENSES.md) before use.
 
 ## 1. Coding
@@ -18,7 +20,7 @@ python -m camg.prepare --environment coding --download \
   --output /srv/camg/data/coding
 ```
 
-This downloads the pinned SWE-smith Parquet files from CAMG-II, converts their 11 shards into canonical JSONL, checks their recorded hashes, and checks the exact order of the **3,768 selected task IDs**. If the full bundle is already downloaded, replace `--download` with `--source /srv/camg/CAMG-II/assets/coding`.
+This downloads the pinned SWE-smith Parquet files from CAMG-II, converts their 11 shards into canonical JSONL, checks their recorded hashes, and checks the exact order of the **3,768 training and 933 held-out task IDs**. The 128 test indices refer to the latter. The command writes both `manifest.json` and `heldout_manifest.json` alongside the shared shards. If the full bundle is already downloaded, replace `--download` with `--source /srv/camg/CAMG-II/assets/coding`.
 
 Dataset revision: `ea6d7173829c7ec8fa16c22055699ff2e9188091`. SWE-smith code revision: `9b74ac08118a85c39c356802f7961893af73e07f`.
 
@@ -26,7 +28,7 @@ Obtain the corresponding [official SWE-smith assets](https://swesmith.com/gettin
 
 ## 2. AutoResearch
 
-The selection contains **762 training tasks / 664 source families** and **169 held-out tasks / 140 families**. The two sets share neither task IDs nor source families.
+The selection contains **762 training tasks / 664 source families** and **169 held-out tasks / 140 families**. The two sets share neither task IDs nor source families. The 128 test tasks are a fixed subset of the 169 held-out rows (88 ready-made archives and 40 upstream recipes).
 
 ```bash
 python -m camg.prepare --environment autoresearch --download \
@@ -59,7 +61,7 @@ python -m camg.prepare --environment general --download \
   --output /srv/camg/data/general
 ```
 
-The included 925 task rows preserve the selected order and prompts. The training schedule uses 797 of these task indices; the remaining 128 are not referenced by that schedule. The command downloads their task assets from CAMG-II and replaces only the machine-local `env_task_dir` path. It writes `tasks.parquet` and a checksum record. Existing assets can be supplied as `--source /srv/camg/CAMG-II/assets/general/envs`.
+The included 925 task rows preserve the selected order and prompts. The training schedule uses 797 of these task indices; the remaining 128 form the test split. Keep all 925 in the service input for both splits. The command downloads their task assets from CAMG-II and replaces only the machine-local `env_task_dir` path. It writes `tasks.parquet` and a checksum record. Existing assets can be supplied as `--source /srv/camg/CAMG-II/assets/general/envs`.
 
 The original asset source is recorded in `general/source.json`; `camg/data/hub.json` pins the CAMG-II download release.
 
@@ -70,7 +72,7 @@ python -m camg.prepare --environment visual \
   --output /srv/camg/data/visual
 ```
 
-This converts the included 500 selected rows into the service's Parquet format without changing task order or prompts. Download the referenced official MiMo web-development image separately. Configure screenshot rendering and the visual judge as described in [environment setup](environments.md#general-and-visual).
+This writes the 500 training rows to `tasks.parquet` and the 128 test rows to `test.parquet` in the service's native format without changing task order or prompts. Download the referenced official MiMo web-development image separately. Configure screenshot rendering and the visual judge as described in [environment setup](environments.md#general-and-visual).
 
 ## 5. Shop
 

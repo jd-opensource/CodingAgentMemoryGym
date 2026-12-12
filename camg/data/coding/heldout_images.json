@@ -1,0 +1,50 @@
+{
+  "images": [
+    {
+      "digest": "sha256:21b5f63429862e456ad743a4357c78a8cc9d7ee73a07b73a0509bd6c25c37770",
+      "image": "swebench/swesmith.x86_64.buriy_1776_python-readability.40256f40"
+    },
+    {
+      "digest": "sha256:d9e850c047b2555c62b1105db939c00d298f90985a1516dd75839fc7d7247de8",
+      "image": "swebench/swesmith.x86_64.cknd_1776_stackprinter.219fcc52"
+    },
+    {
+      "digest": "sha256:8a93658df0bda12714732065f95f771de5986ffb65482ab9649d15e3f04f7a3c",
+      "image": "swebench/swesmith.x86_64.cloudpipe_1776_cloudpickle.6220b0ce"
+    },
+    {
+      "digest": "sha256:2a078d1d23c43bc075d4a776716e505a2884d605f1e72dab3caedcc0644bf899",
+      "image": "swebench/swesmith.x86_64.django_1776_channels.a144b4b8"
+    },
+    {
+      "digest": "sha256:a804c30560d7f27c7f9b20b76cf87deb425d1cf131267a5b6f52700969a066d3",
+      "image": "swebench/swesmith.x86_64.hukkin_1776_tomli.443a0c1b"
+    },
+    {
+      "digest": "sha256:cd9faa15ad3ca3a499ee1ef69f45248a7786b0a59a25a8e89baa1b8c151c31b0",
+      "image": "swebench/swesmith.x86_64.iterative_1776_dvc.1d6ea681"
+    },
+    {
+      "digest": "sha256:a68ab43647615a839c6380ec3cde579cd59686c26cf269e73f63d1a782fafae1",
+      "image": "swebench/swesmith.x86_64.mahmoud_1776_boltons.3bfcfdd0"
+    },
+    {
+      "digest": "sha256:a95d3178aaa2f97a30ef40b29ac2c77a1f5203d7f23793c408e6fff2c91bb3e7",
+      "image": "swebench/swesmith.x86_64.pyparsing_1776_pyparsing.533adf47"
+    },
+    {
+      "digest": "sha256:00e8f92db23df767cf4bf3c97063de31a4f7da057ec1f0b502ba9365a52bcf8c",
+      "image": "swebench/swesmith.x86_64.spulec_1776_freezegun.5f171db0"
+    },
+    {
+      "digest": "sha256:a1a4995f62884de7370bb3546461d180e1f818f9779599aef7954e7423df46a0",
+      "image": "swebench/swesmith.x86_64.vi3k6i5_1776_flashtext.b316c7e9"
+    }
+  ],
+  "schema_version": "swesmith_oci_image_manifest_v1",
+  "upstream": {
+    "dataset_revision": "ea6d7173829c7ec8fa16c22055699ff2e9188091",
+    "repository": "SWE-bench/SWE-smith",
+    "source_revision": "9b74ac08118a85c39c356802f7961893af73e07f"
+  }
+}

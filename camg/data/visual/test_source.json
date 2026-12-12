@@ -1,0 +1,11 @@
+{
+  "source": "https://huggingface.co/datasets/XiaomiMiMo/MiMo-V2.6-RL-oss",
+  "asset_download_revision": "e8e81e4945270b6212204bad99de1e598f7fb077",
+  "license": "Apache-2.0",
+  "rows": 128,
+  "sha256": "8619859fee8e91acccf6c7411c6534c40f4a01a18a0d0b24ee59a0f0aea6c436",
+  "changes": "Retagged agent and image to match the training runtime; preserved prompts and native task IDs.",
+  "upstream_file": "webdev.parquet",
+  "upstream_file_sha256": "56ca6c96642666a27b756e20694ba60a4386d1761baadae86fd6768553d2cbac",
+  "selection": "Order the 2093 source rows lexicographically by format(int(sha256(task_id.encode()).hexdigest(), 16), \"064d\"), with zero-based ranks [500, 628) for test. The first 500 rows are the training pool."
+}

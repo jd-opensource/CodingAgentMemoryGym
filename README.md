@@ -79,6 +79,16 @@ See [training](docs/training.md) for hardware allocation, algorithm settings, ch
 
 ## 5. Evaluate
 
+[CAMG-II on Hugging Face](https://huggingface.co/datasets/LiruiLuo/CAMG-II) provides a fixed `test` split for **Coding, Shop, AutoResearch, General and Visual** (128 tasks each, 640 total).
+
+```python
+from datasets import load_dataset  # pip install datasets
+
+coding = load_dataset("LiruiLuo/CAMG-II", "coding", split="test")
+```
+
+Run `python -m camg.evaluate --output outputs/eval` to export all 640 ordered task IDs and service indices offline. For a single panel add `--environment coding`. Use `python -m camg.download --test-only --output downloads/test` with the `data` extra for the pinned Parquet files.
+
 Evaluate the trained student without a teacher, using the same task split, tool interface, context budget and judge configuration for both methods. See the [evaluation protocol](docs/evaluation.md).
 
 ## 6. Repository guide

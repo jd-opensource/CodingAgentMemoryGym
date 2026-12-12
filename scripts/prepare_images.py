@@ -11,7 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def command(args):
-    manifest = json.loads((ROOT / "camg/data/coding/images.json").read_text())
+    name = "heldout_images.json" if getattr(args, "split", "train") == "test" else "images.json"
+    manifest = json.loads((ROOT / "camg/data/coding" / name).read_text())
     selected = [row for row in manifest["images"] if not args.image or row["image"] == args.image]
     if not selected:
         raise ValueError("Image is not part of the selected manifest")
@@ -30,6 +31,7 @@ def main():
     parser.add_argument("--cache-root", type=Path, required=True)
     parser.add_argument("--crane", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--split", choices=("train", "test"), default="train")
     parser.add_argument("--image", help="Prepare one named image for an installation check")
     parser.add_argument("--print-command", action="store_true")
     args = parser.parse_args()

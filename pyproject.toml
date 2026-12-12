@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "coding-agent-memory-gym"
-version = "0.1.0"
+version = "0.2.0"
 description = "File-memory environments and reinforcement learning / on-policy distillation for long-horizon agents"
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
@@ -20,6 +20,7 @@ data = ["pyarrow>=19", "pandas>=2", "huggingface_hub>=0.34", "zstandard>=0.23"]
 camp-train = "camp.train:main"
 camg-prepare = "camg.prepare:main"
 camg-download = "camg.download:main"
+camg-evaluate = "camg.evaluate:main"
 camg-serve = "camg.serve:main"
 
 [project.urls]

@@ -54,7 +54,7 @@ def selected_files(manifest: dict, environment: str, *, assets_only=False, task_
     return sorted(chosen)
 
 
-def download_dataset(output: Path, environment="all", *, assets_only=False, task_id=None) -> Path:
+def download_dataset(output: Path, environment="all", *, assets_only=False, task_id=None, test_only=False) -> Path:
     from huggingface_hub import hf_hub_download, snapshot_download
 
     release = release_spec()
@@ -66,6 +66,20 @@ def download_dataset(output: Path, environment="all", *, assets_only=False, task
     if hashlib.sha256(manifest_path.read_bytes()).hexdigest() != release["manifest_sha256"]:
         raise ValueError("The published dataset manifest differs from this code release")
     manifest = json.loads(manifest_path.read_text())
+    if test_only:
+        if assets_only or task_id is not None or environment not in (*ENVIRONMENTS, "all"):
+            raise ValueError("Select a valid test split without asset filters")
+        # Direct paths avoid listing the full tree of task assets for a small test panel.
+        for env in ENVIRONMENTS if environment == "all" else (environment,):
+            for name in (f"tasks/{env}/test.parquet", f"metadata/{env}/test.json"):
+                spec = manifest["files"][name]
+                path = root / name
+                if not path.resolve().is_relative_to(root):
+                    raise ValueError(f"Dataset path escapes the output directory: {name}")
+                hf_hub_download(release["repo_id"], name, repo_type="dataset",
+                                revision=release["revision"], local_dir=root)
+                verify_file(path, spec)
+        return root
     names = selected_files(manifest, environment, assets_only=assets_only, task_id=task_id)
     if task_id is not None and not names:
         raise ValueError(f"{task_id} uses upstream recipe reconstruction; see docs/data.md")
