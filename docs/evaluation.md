@@ -15,7 +15,7 @@ print(coding[0]["task_id"], coding[0]["data_idx"], coding[0]["prompt"])
 
 Replace `coding` with `shop`, `autoresearch`, `general` or `visual`. Each row has `task_id`, `data_idx`, `prompt`, `record_json`, `source` and `license`. For just the ordered IDs, see [Coding test.json](https://huggingface.co/datasets/LiruiLuo/CAMG-II/blob/main/metadata/coding/test.json) or `camg/data/<environment>/test.json` in this repository.
 
-The [v1.1 release](https://huggingface.co/datasets/LiruiLuo/CAMG-II/tree/v1.1) adds the test splits. The following commands use the exact revision in [hub.json](../camg/data/hub.json), check the release manifest, and compare every ID and index in order. They do not download the environment assets.
+The following commands use the exact revision in [hub.json](../camg/data/hub.json), check the release manifest, and compare every ID and index in order. They do not download the environment assets.
 
 ```bash
 python -m pip install -e '.[data]'
@@ -33,7 +33,7 @@ Use `(environment, task_id)` as the result key. Pass `data_idx` unchanged to the
 | --- | --- |
 | [Coding](https://huggingface.co/datasets/LiruiLuo/CAMG-II/tree/main/tasks/coding) | `coding/heldout_manifest.json` selects 933 SWE-smith instances in shard order. The 128 indices address this selection, not the 3,768 training instances. The public test table omits reference patches and tests. |
 | Shop | 128 procedural indices in 64 pairs. Use the reseeded stream, start orbit 0, generator and price seeds 233. Keep `AGENTMEMORY_SPLIT=train`: it names the generator stream, not the reporting split. An empty prompt is intentional. Do not truncate or reduce indices modulo 6,400. |
-| AutoResearch | `autoresearch/heldout.json` has 169 rows. The panel uses 128 of them, one per selected source family. Of these, 88 have ready-made archives and 40 require [upstream reconstruction](data.md#2-autoresearch). |
+| AutoResearch | Use `split="test"` for the 128 tasks, one per source family. Keep `autoresearch/heldout.json` as the service index; do not renumber the rows. Of these, 88 have ready-made archives and 40 require [upstream reconstruction](data.md#2-autoresearch). |
 | General | Keep all 925 rows in `general/tasks.parquet`. The 128 test indices are exactly those absent from the 797 distinct General rows used for training. |
 | Visual | Use the separately prepared `visual/test.parquet` (128 rows indexed 0–127), not the 500-row training pool. The [selection and source hashes](../camg/data/visual/test_source.json) document how to recover these prompts. |
 

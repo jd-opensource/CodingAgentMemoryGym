@@ -12,10 +12,20 @@ from camg.evaluate import test_rows
 from camg.hub import DATA, ENVIRONMENTS, release_spec, verify_file
 from camg.prepare import checked_bytes, sha256
 
-# Both the original v1.0 files and this checkout's pinned snapshot can be inputs.
-ORIGINAL_MANIFEST = "6bae3da0129143317d79e4e31e7a83b74d40fc89d3097fa75c651a27f065b16b"
-SOURCE_SPLITS = {"shop": "train", "coding": "train", "autoresearch": "heldout",
-                 "general": "pool", "visual": "pool"}
+# Earlier releases stored the service index under tasks/. Resolve only from a
+# verified manifest, never from stale files left in an existing download directory.
+LEGACY_MANIFESTS = {
+    "6bae3da0129143317d79e4e31e7a83b74d40fc89d3097fa75c651a27f065b16b",  # v1.0
+    "bc216b9dc42de8bbe6aa0a70a24b363a6fcd968cca4eed16916e9aac6db9468c",  # v1.1
+}
+SOURCE_SPLITS = {"shop": "train", "coding": "train", "general": "pool", "visual": "pool"}
+
+
+def source_table(env, legacy):
+    if env == "autoresearch":
+        root = "tasks" if legacy else "metadata"
+        return f"{root}/autoresearch/heldout.parquet"
+    return f"tasks/{env}/{SOURCE_SPLITS[env]}.parquet"
 
 
 def serialize(record):
@@ -43,11 +53,12 @@ def coding_inputs(source, files, wanted):
 
 def build(source, output):
     manifest = source / "manifest.json"
-    if sha256(manifest) not in (ORIGINAL_MANIFEST, release_spec()["manifest_sha256"]):
-        raise ValueError("Source manifest does not match the pinned release or CAMG-II v1.0")
+    digest = sha256(manifest)
+    if digest not in LEGACY_MANIFESTS and digest != release_spec()["manifest_sha256"]:
+        raise ValueError("Source manifest does not match the pinned release or a supported earlier release")
     files = json.loads(manifest.read_text())["files"]
     for env in ENVIRONMENTS:
-        rel = f"tasks/{env}/{SOURCE_SPLITS[env]}.parquet"
+        rel = source_table(env, digest in LEGACY_MANIFESTS)
         verify_file(source / rel, files[rel])
         table = pq.ParquetFile(source / rel).read()
         rows = table.to_pylist()

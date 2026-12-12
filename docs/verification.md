@@ -17,7 +17,16 @@ python -m camg.download --test-only --output downloads/test
 python -m camg.evaluate --dataset downloads/test --output outputs/verified
 ```
 
-The expected result is 640 ordered tasks. To rebuild the five Parquet test tables, run `python scripts/build_test_tables.py --source /path/to/verified/CAMG-II --output outputs/tables` after a full verified download. Compare task contents rather than encoded bytes across PyArrow versions.
+The expected result is 640 ordered tasks. To rebuild the five Parquet test tables, run `python scripts/build_test_tables.py --source /path/to/verified/CAMG-II --output outputs/tables` after a full verified download. Compare task contents rather than encoded bytes across PyArrow versions. The builder reads the AutoResearch source table from `metadata/autoresearch/heldout.parquet`. For verified v1.0 and v1.1 snapshots it uses the previous location.
+
+Check the public AutoResearch split names and counts with `datasets` installed:
+
+```python
+from datasets import load_dataset
+
+data = load_dataset("LiruiLuo/CAMG-II", "autoresearch")
+assert {name: len(rows) for name, rows in data.items()} == {"train": 762, "test": 128}
+```
 
 The unit suite covers action protocols, training configuration, checkpoint restart, task manifests, archive extraction, runtime inventories and service cleanup.
 

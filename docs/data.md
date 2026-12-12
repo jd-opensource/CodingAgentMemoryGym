@@ -28,7 +28,15 @@ Obtain the corresponding [official SWE-smith assets](https://swesmith.com/gettin
 
 ## 2. AutoResearch
 
-The selection contains **762 training tasks / 664 source families** and **169 held-out tasks / 140 families**. The two sets share neither task IDs nor source families. The 128 test tasks are a fixed subset of the 169 held-out rows (88 ready-made archives and 40 upstream recipes).
+AutoResearch has two public splits: **`train` (762 tasks)** and **`test` (128 tasks)**. They share neither task IDs nor source families. The test split contains 88 tasks with ready-made archives and 40 that require upstream recipes.
+
+```python
+from datasets import load_dataset
+
+test = load_dataset("LiruiLuo/CAMG-II", "autoresearch", split="test")
+```
+
+The service uses a larger [index manifest](https://huggingface.co/datasets/LiruiLuo/CAMG-II/blob/main/metadata/autoresearch/heldout.json) to resolve `data_idx`. Its 169 entries include all 128 test tasks. The other 41 entries are not scored. Keep the manifest intact; do not use it as a separate evaluation split.
 
 ```bash
 python -m camg.prepare --environment autoresearch --download \
