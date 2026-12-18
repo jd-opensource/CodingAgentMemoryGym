@@ -1,4 +1,4 @@
-include LICENSE README.md THIRD_PARTY.md deployment.example.json .gitignore
+include LICENSE README.md THIRD_PARTY.md CITATION.cff deployment.example.json .gitignore
 include requirements*.txt requirements.lock runtime-overrides.txt
 recursive-include licenses *.txt
 recursive-include docs *.md

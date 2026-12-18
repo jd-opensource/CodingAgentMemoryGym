@@ -25,6 +25,12 @@ camg-serve = "camg.serve:main"
 
 [project.urls]
 Repository = "https://github.com/jd-opensource/CodingAgentMemoryGym"
+"CAMP (ICLR 2027)" = "https://openreview.net/forum?id=wc1mFO47j4"
+"CAMP Paper" = "https://arxiv.org/abs/2609.34422"
+"CAMP Project" = "https://liruiluo.github.io/agentmemorygym/"
+"CAMP-II Paper" = "https://arxiv.org/abs/2611.14009"
+"CAMP-II Project" = "https://liruiluo.github.io/agentmemorygym-v2/"
+Dataset = "https://huggingface.co/datasets/LiruiLuo/CAMG-II"
 
 [tool.setuptools.packages.find]
 include = ["camp*", "camg*", "verl*"]

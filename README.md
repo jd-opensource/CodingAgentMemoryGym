@@ -2,14 +2,16 @@
 
 Train language-model agents to use files as memory during long tasks.
 
+**[CAMP — Accepted at ICLR 2027](https://openreview.net/forum?id=wc1mFO47j4)** · [BibTeX](#8-citation)
+
 [CAMP paper](https://arxiv.org/abs/2609.34422) · [CAMP project](https://liruiluo.github.io/agentmemorygym/) · [CAMP-II paper](https://arxiv.org/abs/2611.14009) · [CAMP-II project](https://liruiluo.github.io/agentmemorygym-v2/) · [Dataset](https://huggingface.co/datasets/LiruiLuo/CAMG-II)
 
 This repository brings together **one environment suite, CAMG-II**, and two training methods:
 
 | Method | Learning signal | Teacher during training | Teacher during evaluation |
 |---|---|---|---|
-| **CAMP — reinforcement learning (RL)** | Task rewards, with an actor and a learned value function | No | No |
-| **CAMP-II — on-policy distillation (OPD)** | Token-level feedback from a frozen teacher on the student's own trajectories | Yes | No |
+| **CAMP** (ICLR 2027) — reinforcement learning (RL) | Task rewards, with an actor and a learned value function | No | No |
+| **CAMP-II** — on-policy distillation (OPD) | Token-level feedback from a frozen teacher on the student's own trajectories | Yes | No |
 
 Both recipes use the **same CAMG-II tasks and environment interfaces**.
 
@@ -115,4 +117,37 @@ The interface keys `webshop`, `swesmith`, `openmle_fast`, `agentgeneral` and `we
 
 Repository code is distributed under [Apache-2.0](LICENSE), with retained MIT and Apache notices for incorporated components. See [third-party notices](THIRD_PARTY.md). In particular, OpenMLE materials and their underlying datasets can carry noncommercial or other source-specific terms. The repository license does not replace those terms.
 
-Please cite the relevant CAMP/CAMP-II work and the original task sources when using them. Source and packaging changes are recorded in [provenance](docs/provenance.md).
+Source and packaging changes are recorded in [provenance](docs/provenance.md).
+
+## 8. Citation
+
+If you use this repository, please cite the relevant work along with the original task sources listed in [third-party notices](THIRD_PARTY.md).
+
+**CAMP (ICLR 2027):**
+
+```bibtex
+@inproceedings{luo2027coding,
+  title={Coding Agent Memory Post-training: Unlocking the Memory Potential of Pre-trained File Operations for Long-Horizon Tasks via Reinforcement Learning},
+  author={Luo, Lirui and Mao, Kelong and Xia, Heming and Li, Rongqing and
+          Yang, Xinwei and Chen, Luyu and Wong, Kieran and Guo, Yudong and
+          Wang, Xinrui and Zhu, Jiayin and Gu, Simiu and Xu, Sulong and Fang, Cong},
+  booktitle={The Fifteenth International Conference on Learning Representations},
+  year={2027},
+  url={https://openreview.net/forum?id=wc1mFO47j4}
+}
+```
+
+**CAMP-II (arXiv:2611.14009):**
+
+```bibtex
+@article{luo2026campii,
+  title={Coding Agent Memory Post-Training II: Unlocking the Memory Potential of Pre-trained File Operations for Long-Horizon Tasks via On-Policy Distillation},
+  author={Luo, Lirui and Mao, Kelong and Yang, Xinwei and Li, Rongqing and
+          Chen, Luyu and Wong, Kieran and Guo, Yudong and Wang, Xinrui and
+          Zhu, Jiayin and Yao, Pu and Gu, Simiu and Xu, Sulong and Fang, Cong},
+  year={2026},
+  eprint={2611.14009},
+  archivePrefix={arXiv},
+  url={https://arxiv.org/abs/2611.14009}
+}
+```

@@ -1,0 +1,152 @@
+cff-version: 1.2.0
+type: software
+title: Coding Agent Memory Gym
+message: >-
+  If you use this repository, please cite the CAMP (ICLR 2027) paper or the
+  CAMP-II paper below.
+license: Apache-2.0
+repository-code: https://github.com/jd-opensource/CodingAgentMemoryGym
+url: https://liruiluo.github.io/agentmemorygym/
+authors:
+  - family-names: Luo
+    given-names: Lirui
+    affiliation: JD.com
+  - family-names: Mao
+    given-names: Kelong
+    affiliation: JD.com
+  - family-names: Xia
+    given-names: Heming
+    affiliation: JD.com
+  - family-names: Li
+    given-names: Rongqing
+    affiliation: JD.com
+  - family-names: Yang
+    given-names: Xinwei
+    affiliation: JD.com
+  - family-names: Chen
+    given-names: Luyu
+    affiliation: JD.com
+  - family-names: Wong
+    given-names: Kieran
+    affiliation: JD.com
+  - family-names: Guo
+    given-names: Yudong
+    affiliation: JD.com
+  - family-names: Wang
+    given-names: Xinrui
+    affiliation: JD.com
+  - family-names: Zhu
+    given-names: Jiayin
+    affiliation: JD.com
+  - family-names: Yao
+    given-names: Pu
+    affiliation: JD.com
+  - family-names: Gu
+    given-names: Simiu
+    affiliation: JD.com
+  - family-names: Xu
+    given-names: Sulong
+    affiliation: JD.com
+  - family-names: Fang
+    given-names: Cong
+    affiliation: JD.com
+preferred-citation:
+  type: conference-paper
+  title: >-
+    Coding Agent Memory Post-training: Unlocking the Memory Potential of
+    Pre-trained File Operations for Long-Horizon Tasks via Reinforcement Learning
+  authors:
+    - family-names: Luo
+      given-names: Lirui
+      affiliation: JD.com
+    - family-names: Mao
+      given-names: Kelong
+      affiliation: JD.com
+    - family-names: Xia
+      given-names: Heming
+      affiliation: JD.com
+    - family-names: Li
+      given-names: Rongqing
+      affiliation: JD.com
+    - family-names: Yang
+      given-names: Xinwei
+      affiliation: JD.com
+    - family-names: Chen
+      given-names: Luyu
+      affiliation: JD.com
+    - family-names: Wong
+      given-names: Kieran
+      affiliation: JD.com
+    - family-names: Guo
+      given-names: Yudong
+      affiliation: JD.com
+    - family-names: Wang
+      given-names: Xinrui
+      affiliation: JD.com
+    - family-names: Zhu
+      given-names: Jiayin
+      affiliation: JD.com
+    - family-names: Gu
+      given-names: Simiu
+      affiliation: JD.com
+    - family-names: Xu
+      given-names: Sulong
+      affiliation: JD.com
+    - family-names: Fang
+      given-names: Cong
+      affiliation: JD.com
+  collection-title: The Fifteenth International Conference on Learning Representations
+  year: 2027
+  url: https://openreview.net/forum?id=wc1mFO47j4
+  identifiers:
+    - type: url
+      value: https://arxiv.org/abs/2609.34422
+      description: arXiv preprint
+references:
+  - type: article
+    title: >-
+      Coding Agent Memory Post-Training II: Unlocking the Memory Potential of
+      Pre-trained File Operations for Long-Horizon Tasks via On-Policy
+      Distillation
+    authors:
+      - family-names: Luo
+        given-names: Lirui
+        affiliation: JD.com
+      - family-names: Mao
+        given-names: Kelong
+        affiliation: JD.com
+      - family-names: Yang
+        given-names: Xinwei
+        affiliation: JD.com
+      - family-names: Li
+        given-names: Rongqing
+        affiliation: JD.com
+      - family-names: Chen
+        given-names: Luyu
+        affiliation: JD.com
+      - family-names: Wong
+        given-names: Kieran
+        affiliation: JD.com
+      - family-names: Guo
+        given-names: Yudong
+        affiliation: JD.com
+      - family-names: Wang
+        given-names: Xinrui
+        affiliation: JD.com
+      - family-names: Zhu
+        given-names: Jiayin
+        affiliation: JD.com
+      - family-names: Yao
+        given-names: Pu
+        affiliation: JD.com
+      - family-names: Gu
+        given-names: Simiu
+        affiliation: JD.com
+      - family-names: Xu
+        given-names: Sulong
+        affiliation: JD.com
+      - family-names: Fang
+        given-names: Cong
+        affiliation: JD.com
+    year: 2026
+    url: https://arxiv.org/abs/2611.14009
