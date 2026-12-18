@@ -18,6 +18,9 @@ LEGACY_MANIFESTS = {
     "6bae3da0129143317d79e4e31e7a83b74d40fc89d3097fa75c651a27f065b16b",  # v1.0
     "bc216b9dc42de8bbe6aa0a70a24b363a6fcd968cca4eed16916e9aac6db9468c",  # v1.1
 }
+SUPPORTED_MANIFESTS = {
+    "9737883550d4b09e35ea0906391918ef864339d8b885cbbbbd20516968fdf4d7",  # v1.2
+}
 SOURCE_SPLITS = {"shop": "train", "coding": "train", "general": "pool", "visual": "pool"}
 
 
@@ -54,7 +57,7 @@ def coding_inputs(source, files, wanted):
 def build(source, output):
     manifest = source / "manifest.json"
     digest = sha256(manifest)
-    if digest not in LEGACY_MANIFESTS and digest != release_spec()["manifest_sha256"]:
+    if digest not in LEGACY_MANIFESTS and digest not in SUPPORTED_MANIFESTS and digest != release_spec()["manifest_sha256"]:
         raise ValueError("Source manifest does not match the pinned release or a supported earlier release")
     files = json.loads(manifest.read_text())["files"]
     for env in ENVIRONMENTS:
